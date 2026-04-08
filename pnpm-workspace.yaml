@@ -1,0 +1,7 @@
+packages:
+  - packages/*
+  - benchmarks
+  - docs
+onlyBuiltDependencies:
+  - '@parcel/watcher'
+  - esbuild

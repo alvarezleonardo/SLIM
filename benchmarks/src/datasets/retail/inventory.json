@@ -1,0 +1,14 @@
+{
+  "date": "2026-04-06",
+  "store": "Store Alpha",
+  "items": [
+    { "id": 1, "name": "Beef Patty", "current_stock": 45, "min_stock": 20, "unit": "kg", "supplier": "Main Supplier Co" },
+    { "id": 2, "name": "Lettuce", "current_stock": 12, "min_stock": 15, "unit": "kg", "supplier": "Fresh Farms Inc" },
+    { "id": 3, "name": "Mozzarella Cheese", "current_stock": 8, "min_stock": 10, "unit": "kg", "supplier": "Dairy Valley Ltd" },
+    { "id": 4, "name": "Burger Buns", "current_stock": 120, "min_stock": 50, "unit": "unit", "supplier": "Artisan Bakery Co" },
+    { "id": 5, "name": "Craft Soda IPA", "current_stock": 48, "min_stock": 24, "unit": "bottle", "supplier": "Beverage Distributors" },
+    { "id": 6, "name": "Heavy Cream", "current_stock": 5, "min_stock": 8, "unit": "liter", "supplier": "Dairy Valley Ltd" },
+    { "id": 7, "name": "All-Purpose Flour", "current_stock": 25, "min_stock": 10, "unit": "kg", "supplier": "Mill Creek Supply" },
+    { "id": 8, "name": "Coffee Beans", "current_stock": 3, "min_stock": 5, "unit": "kg", "supplier": "Premium Roasters Co" }
+  ]
+}

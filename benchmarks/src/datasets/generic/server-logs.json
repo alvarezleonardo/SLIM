@@ -1,0 +1,22 @@
+{
+  "server": "api-prod-01",
+  "period": "2026-04-06T12:00:00Z/2026-04-06T13:00:00Z",
+  "summary": {
+    "total_requests": 15420,
+    "errors": 23,
+    "avg_latency_ms": 45.2,
+    "p99_latency_ms": 312.5
+  },
+  "endpoints": [
+    { "path": "/api/v1/users", "method": "GET", "requests": 4521, "avg_ms": 32.1, "errors": 2 },
+    { "path": "/api/v1/orders", "method": "POST", "requests": 2103, "avg_ms": 78.5, "errors": 8 },
+    { "path": "/api/v1/products", "method": "GET", "requests": 5832, "avg_ms": 28.3, "errors": 1 },
+    { "path": "/api/v1/auth", "method": "POST", "requests": 1890, "avg_ms": 65.2, "errors": 12 },
+    { "path": "/api/v1/search", "method": "GET", "requests": 1074, "avg_ms": 95.8, "errors": 0 }
+  ],
+  "error_log": [
+    { "ts": "12:05:23", "path": "/api/v1/auth", "status": 401, "message": "Invalid token" },
+    { "ts": "12:12:45", "path": "/api/v1/orders", "status": 500, "message": "Database timeout" },
+    { "ts": "12:34:11", "path": "/api/v1/orders", "status": 422, "message": "Invalid order payload" }
+  ]
+}

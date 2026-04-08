@@ -1,0 +1,16 @@
+{
+  "store": "Store Alpha",
+  "type": "Retail",
+  "catalog": [
+    { "id": 1, "name": "Classic Burger", "price": 8500, "category": "Main Courses", "available": true },
+    { "id": 2, "name": "Caesar Salad", "price": 6200, "category": "Salads", "available": true },
+    { "id": 3, "name": "Cheesecake Slice", "price": 4500, "category": "Desserts", "available": true },
+    { "id": 4, "name": "Deluxe Burger", "price": 9000, "category": "Main Courses", "available": true },
+    { "id": 5, "name": "Premium Steak", "price": 12500, "category": "Main Courses", "available": false },
+    { "id": 6, "name": "Veggie Wrap", "price": 7800, "category": "Wraps", "available": true },
+    { "id": 7, "name": "Chocolate Brownie", "price": 5200, "category": "Desserts", "available": true },
+    { "id": 8, "name": "Craft Soda", "price": 3500, "category": "Beverages", "available": true },
+    { "id": 9, "name": "Sparkling Water", "price": 1500, "category": "Beverages", "available": true },
+    { "id": 10, "name": "Espresso Coffee", "price": 2000, "category": "Beverages", "available": true }
+  ]
+}

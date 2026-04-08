@@ -1,0 +1,33 @@
+{
+  "name": "@slim-format/cli",
+  "version": "2.0.0",
+  "description": "CLI tool for SLIM format — encode, decode, and validate",
+  "author": "Leonardo Alvarez",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "slim": "./bin/slim.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "default": "./dist/index.mjs"
+    }
+  },
+  "main": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "files": ["dist", "bin"],
+  "scripts": {
+    "build": "tsdown",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@slim-format/core": "workspace:*",
+    "citty": "^0.2.1",
+    "consola": "^3.4.2"
+  },
+  "devDependencies": {
+    "tsdown": "^0.21.0",
+    "vitest": "^4.0.18"
+  }
+}

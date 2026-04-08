@@ -1,0 +1,19 @@
+{
+  "store": "TechShop",
+  "currency": "USD",
+  "products": [
+    { "sku": "LAPTOP-001", "name": "Pro Laptop 15", "price": 1299.99, "category": "Electronics", "stock": 45, "rating": 4.5 },
+    { "sku": "PHONE-002", "name": "SmartPhone X", "price": 899.99, "category": "Electronics", "stock": 120, "rating": 4.2 },
+    { "sku": "HDPH-003", "name": "Wireless Headphones", "price": 199.99, "category": "Accessories", "stock": 200, "rating": 4.7 },
+    { "sku": "TABLET-004", "name": "Tablet Pro 11", "price": 599.99, "category": "Electronics", "stock": 75, "rating": 4.3 },
+    { "sku": "WATCH-005", "name": "Smart Watch Ultra", "price": 349.99, "category": "Wearables", "stock": 90, "rating": 4.1 },
+    { "sku": "CHARGER-006", "name": "Fast Charger 65W", "price": 49.99, "category": "Accessories", "stock": 500, "rating": 4.6 }
+  ],
+  "recent_orders": [
+    { "id": "ORD-1001", "customer": "Alice", "total": 1499.98, "items": 2, "status": "shipped" },
+    { "id": "ORD-1002", "customer": "Bob", "total": 899.99, "items": 1, "status": "processing" },
+    { "id": "ORD-1003", "customer": "Charlie", "total": 249.98, "items": 2, "status": "delivered" },
+    { "id": "ORD-1004", "customer": "Diana", "total": 599.99, "items": 1, "status": "shipped" },
+    { "id": "ORD-1005", "customer": "Eve", "total": 1649.98, "items": 3, "status": "processing" }
+  ]
+}

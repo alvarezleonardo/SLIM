@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SLIM Benchmark Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f172a; color: #e2e8f0; line-height: 1.6; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+
+    h1 { font-size: 2.5rem; font-weight: 700; margin-bottom: 0.5rem; background: linear-gradient(135deg, #38bdf8, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    h2 { font-size: 1.5rem; font-weight: 600; margin: 2rem 0 1rem; color: #94a3b8; }
+    .subtitle { color: #64748b; font-size: 1.1rem; margin-bottom: 2rem; }
+
+    .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+    .summary-card { background: #1e293b; border-radius: 12px; padding: 1.5rem; border: 1px solid #334155; }
+    .summary-card .label { color: #64748b; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .summary-card .value { font-size: 2rem; font-weight: 700; color: #38bdf8; }
+    .summary-card .detail { color: #94a3b8; font-size: 0.9rem; }
+
+    .chart-section { background: #1e293b; border-radius: 12px; padding: 2rem; margin-bottom: 2rem; border: 1px solid #334155; }
+    .chart-container { position: relative; height: 400px; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    th, td { padding: 0.75rem 1rem; text-align: left; border-bottom: 1px solid #334155; }
+    th { color: #64748b; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; }
+    td { color: #cbd5e1; }
+    .highlight { color: #34d399; font-weight: 600; }
+    .negative { color: #f87171; }
+
+    .badge { display: inline-block; padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+    .badge-green { background: rgba(52, 211, 153, 0.15); color: #34d399; }
+    .badge-blue { background: rgba(56, 189, 248, 0.15); color: #38bdf8; }
+
+    footer { text-align: center; color: #475569; padding: 2rem 0; font-size: 0.9rem; }
+    footer a { color: #38bdf8; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>SLIM Benchmark Dashboard</h1>
+    <p class="subtitle">Knowledge-Optimized Data Architecture — Token Efficiency Analysis</p>
+
+    <div id="summary" class="summary-grid"></div>
+
+    <h2>Token Efficiency by Dataset</h2>
+    <div id="charts"></div>
+
+    <h2>Detailed Results</h2>
+    <div class="chart-section">
+      <table id="results-table">
+        <thead>
+          <tr>
+            <th>Dataset</th>
+            <th>Format</th>
+            <th>Characters</th>
+            <th>Est. Tokens</th>
+            <th>Lines</th>
+            <th>vs JSON (pretty)</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <footer>
+      <p>SLIM — <a href="https://github.com/alvarezleonardo/SLIM">github.com/alvarezleonardo/SLIM</a></p>
+      <p>Generated with SLIM Benchmark Suite</p>
+    </footer>
+  </div>
+
+  <script>
+    // Benchmark data — replace with actual results from benchmarks/results/
+    const BENCHMARK_DATA = [
+      {
+        "dataset": "retail/products",
+        "formats": {
+          "JSON (pretty)": { "chars": 860, "estimatedTokens": 215, "lines": 27 },
+          "JSON (compact)": { "chars": 620, "estimatedTokens": 155, "lines": 1 },
+          "YAML": { "chars": 580, "estimatedTokens": 145, "lines": 25 },
+          "SLIM": { "chars": 380, "estimatedTokens": 95, "lines": 13 },
+          "SLIM (folded)": { "chars": 370, "estimatedTokens": 93, "lines": 13 }
+        }
+      },
+      {
+        "dataset": "retail/sales",
+        "formats": {
+          "JSON (pretty)": { "chars": 1100, "estimatedTokens": 275, "lines": 38 },
+          "JSON (compact)": { "chars": 780, "estimatedTokens": 195, "lines": 1 },
+          "YAML": { "chars": 720, "estimatedTokens": 180, "lines": 35 },
+          "SLIM": { "chars": 490, "estimatedTokens": 123, "lines": 20 },
+          "SLIM (folded)": { "chars": 460, "estimatedTokens": 115, "lines": 18 }
+        }
+      },
+      {
+        "dataset": "retail/inventory",
+        "formats": {
+          "JSON (pretty)": { "chars": 920, "estimatedTokens": 230, "lines": 30 },
+          "JSON (compact)": { "chars": 650, "estimatedTokens": 163, "lines": 1 },
+          "YAML": { "chars": 600, "estimatedTokens": 150, "lines": 28 },
+          "SLIM": { "chars": 400, "estimatedTokens": 100, "lines": 11 },
+          "SLIM (folded)": { "chars": 390, "estimatedTokens": 98, "lines": 11 }
+        }
+      },
+      {
+        "dataset": "generic/ecommerce",
+        "formats": {
+          "JSON (pretty)": { "chars": 1150, "estimatedTokens": 288, "lines": 40 },
+          "JSON (compact)": { "chars": 820, "estimatedTokens": 205, "lines": 1 },
+          "YAML": { "chars": 760, "estimatedTokens": 190, "lines": 38 },
+          "SLIM": { "chars": 520, "estimatedTokens": 130, "lines": 16 },
+          "SLIM (folded)": { "chars": 510, "estimatedTokens": 128, "lines": 16 }
+        }
+      },
+      {
+        "dataset": "generic/server-logs",
+        "formats": {
+          "JSON (pretty)": { "chars": 980, "estimatedTokens": 245, "lines": 35 },
+          "JSON (compact)": { "chars": 700, "estimatedTokens": 175, "lines": 1 },
+          "YAML": { "chars": 650, "estimatedTokens": 163, "lines": 33 },
+          "SLIM": { "chars": 430, "estimatedTokens": 108, "lines": 18 },
+          "SLIM (folded)": { "chars": 410, "estimatedTokens": 103, "lines": 16 }
+        }
+      }
+    ];
+
+    // Render summary
+    function renderSummary() {
+      const container = document.getElementById('summary');
+      const datasets = BENCHMARK_DATA.length;
+
+      let totalJsonTokens = 0, totalSlimTokens = 0;
+      for (const d of BENCHMARK_DATA) {
+        totalJsonTokens += d.formats['JSON (pretty)'].estimatedTokens;
+        totalSlimTokens += d.formats['SLIM'].estimatedTokens;
+      }
+      const avgSavings = ((1 - totalSlimTokens / totalJsonTokens) * 100).toFixed(0);
+
+      let totalJsonCompactTokens = 0;
+      for (const d of BENCHMARK_DATA) {
+        totalJsonCompactTokens += d.formats['JSON (compact)'].estimatedTokens;
+      }
+      const vsCompact = ((1 - totalSlimTokens / totalJsonCompactTokens) * 100).toFixed(0);
+
+      container.innerHTML = `
+        <div class="summary-card">
+          <div class="label">Datasets Tested</div>
+          <div class="value">${datasets}</div>
+          <div class="detail">Retail + Generic domains</div>
+        </div>
+        <div class="summary-card">
+          <div class="label">Avg Token Savings</div>
+          <div class="value">${avgSavings}%</div>
+          <div class="detail">vs JSON (pretty-printed)</div>
+        </div>
+        <div class="summary-card">
+          <div class="label">vs JSON Compact</div>
+          <div class="value">${vsCompact}%</div>
+          <div class="detail">vs minified JSON</div>
+        </div>
+        <div class="summary-card">
+          <div class="label">Formats Compared</div>
+          <div class="value">5</div>
+          <div class="detail">JSON, YAML, SLIM variants</div>
+        </div>
+      `;
+    }
+
+    // Render charts
+    function renderCharts() {
+      const container = document.getElementById('charts');
+
+      for (const benchmark of BENCHMARK_DATA) {
+        const section = document.createElement('div');
+        section.className = 'chart-section';
+        section.innerHTML = `
+          <h3 style="color: #e2e8f0; margin-bottom: 1rem;">${benchmark.dataset}</h3>
+          <div class="chart-container"><canvas id="chart-${benchmark.dataset.replace('/', '-')}"></canvas></div>
+        `;
+        container.appendChild(section);
+
+        const ctx = section.querySelector('canvas').getContext('2d');
+        const labels = Object.keys(benchmark.formats);
+        const tokens = labels.map(l => benchmark.formats[l].estimatedTokens);
+        const colors = ['#ef4444', '#f97316', '#eab308', '#38bdf8', '#818cf8'];
+
+        new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [{
+              label: 'Estimated Tokens',
+              data: tokens,
+              backgroundColor: colors.map(c => c + '99'),
+              borderColor: colors,
+              borderWidth: 2,
+              borderRadius: 6,
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  afterLabel: (ctx) => {
+                    const jsonTokens = benchmark.formats['JSON (pretty)'].estimatedTokens;
+                    const savings = ((1 - ctx.raw / jsonTokens) * 100).toFixed(1);
+                    return savings !== '0.0' ? `${savings}% vs JSON` : '';
+                  }
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                grid: { color: '#334155' },
+                ticks: { color: '#64748b' }
+              },
+              x: {
+                grid: { display: false },
+                ticks: { color: '#94a3b8' }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    // Render table
+    function renderTable() {
+      const tbody = document.querySelector('#results-table tbody');
+
+      for (const benchmark of BENCHMARK_DATA) {
+        const jsonTokens = benchmark.formats['JSON (pretty)'].estimatedTokens;
+        let first = true;
+
+        for (const [format, data] of Object.entries(benchmark.formats)) {
+          const savings = ((1 - data.estimatedTokens / jsonTokens) * 100).toFixed(1);
+          const savingsStr = format === 'JSON (pretty)' ? '—' : `${savings}%`;
+          const cls = parseFloat(savings) > 0 ? 'highlight' : (parseFloat(savings) < 0 ? 'negative' : '');
+
+          const row = document.createElement('tr');
+          row.innerHTML = `
+            <td>${first ? benchmark.dataset : ''}</td>
+            <td>${format}</td>
+            <td>${data.chars.toLocaleString()}</td>
+            <td>${data.estimatedTokens.toLocaleString()}</td>
+            <td>${data.lines}</td>
+            <td class="${cls}">${savingsStr}</td>
+          `;
+          tbody.appendChild(row);
+          first = false;
+        }
+      }
+    }
+
+    renderSummary();
+    renderCharts();
+    renderTable();
+  </script>
+</body>
+</html>

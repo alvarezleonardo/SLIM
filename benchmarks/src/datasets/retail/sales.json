@@ -1,0 +1,27 @@
+{
+  "date": "2026-04-06",
+  "store": "Store Alpha",
+  "summary": {
+    "total": 1850000,
+    "tickets": 124,
+    "average_ticket": 14919.35,
+    "cash": 740000,
+    "card": 925000,
+    "digital": 185000
+  },
+  "top_products": [
+    { "item": "Classic Burger", "quantity": 45, "amount": 382500 },
+    { "item": "Deluxe Burger", "quantity": 38, "amount": 342000 },
+    { "item": "Premium Steak", "quantity": 22, "amount": 275000 },
+    { "item": "Veggie Wrap", "quantity": 18, "amount": 140400 },
+    { "item": "Caesar Salad", "quantity": 28, "amount": 173600 }
+  ],
+  "by_hour": [
+    { "hour": "12:00", "tickets": 15, "amount": 223500 },
+    { "hour": "13:00", "tickets": 28, "amount": 417900 },
+    { "hour": "14:00", "tickets": 12, "amount": 178800 },
+    { "hour": "20:00", "tickets": 22, "amount": 328100 },
+    { "hour": "21:00", "tickets": 32, "amount": 477500 },
+    { "hour": "22:00", "tickets": 15, "amount": 224200 }
+  ]
+}

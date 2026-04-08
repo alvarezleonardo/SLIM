@@ -1,0 +1,23 @@
+{
+  "name": "slim-monorepo",
+  "version": "2.0.0",
+  "private": true,
+  "author": "Leonardo Alvarez",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@10.30.3",
+  "scripts": {
+    "build": "pnpm -r --filter=./packages/** run build",
+    "test": "pnpm -r test",
+    "test:types": "tsc --noEmit",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
+  },
+  "devDependencies": {
+    "@antfu/eslint-config": "^4.13.2",
+    "eslint": "^10.0.2",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.18",
+    "tsdown": "^0.21.0"
+  }
+}
