@@ -26,7 +26,7 @@ importers:
 
   benchmarks:
     dependencies:
-      '@koda-format/core':
+      '@slim-format/core':
         specifier: workspace:*
         version: link:../packages/core
       yaml:
@@ -42,7 +42,7 @@ importers:
 
   packages/cli:
     dependencies:
-      '@koda-format/core':
+      '@slim-format/core':
         specifier: workspace:*
         version: link:../core
       citty:
@@ -74,7 +74,7 @@ importers:
         specifier: ^0.24.0
         version: 0.24.1
     devDependencies:
-      '@koda-format/core':
+      '@slim-format/core':
         specifier: workspace:*
         version: link:../core
       tsdown:

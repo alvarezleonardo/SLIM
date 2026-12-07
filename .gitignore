@@ -1,0 +1,16 @@
+# Dependencias y build
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Sistema y herramientas locales
+.DS_Store
+CLAUDE.md
+.claude/
+.env*
+
+# Python
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/

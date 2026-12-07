@@ -1,13 +1,16 @@
 # slim-format (Python)
 
-Python SDK for SLIM -- Knowledge-Optimized Data Architecture.
+Python SDK for SLIM.
 
 Token-efficient data encoding for LLM communication and MCP servers.
 
 ## Install
 
+El paquete todavia no esta publicado en PyPI; se instala desde el codigo fuente:
+
 ```bash
-pip install slim-format
+git clone https://github.com/alvarezleonardo/SLIM.git
+pip install -e SLIM/slim-python
 ```
 
 ## Quick Start

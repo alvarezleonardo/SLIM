@@ -1,7 +1,7 @@
 # Contributing to SLIM
 
 Thank you for your interest in contributing!  
-SLIM is an open source project by [Leonardo Alvarez](https://github.com/leoalvarezm), licensed under MIT.
+SLIM is an open source project by [Leonardo Alvarez](https://github.com/alvarezleonardo/SLIM), licensed under MIT.
 
 ---
 
@@ -31,7 +31,7 @@ cd slim-python && pip install ".[dev]" && cd ..
 Always run tests before submitting a PR.
 
 ```bash
-# TypeScript tests (175 tests)
+# TypeScript tests (187 tests)
 pnpm run test
 
 # Python tests (82 tests)

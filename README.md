@@ -1,7 +1,5 @@
 # SLIM
 
-**Knowledge-Optimized Data Architecture**
-
 Formato de datos y toolkit completo para comunicacion eficiente con LLMs. Codifica, plantilla, parsea y valida datos estructurados usando **50%+ menos tokens** que JSON.
 
 ---
@@ -34,16 +32,26 @@ items[2]{id,name,price}:
   - 2, Salad, 900
 ```
 
-Con datasets reales de produccion, SLIM logra **52-64% de ahorro** vs JSON formateado y **28-35%** vs JSON compacto.
+Sobre los datasets de ejemplo de `benchmarks/` (tokens estimados), SLIM logra entre **53% y 64% de ahorro** vs JSON formateado y entre **29% y 45%** vs JSON compacto.
 
 ## Instalacion
 
-```bash
-# Core library
-npm install @slim-format/core
+Los paquetes todavia no estan publicados en npm ni en PyPI; se instalan desde el codigo fuente:
 
-# CLI (opcional)
-npm install -g @slim-format/cli
+```bash
+git clone https://github.com/alvarezleonardo/SLIM.git
+cd SLIM
+pnpm install
+pnpm build
+
+# CLI (opcional), una vez compilado:
+node packages/cli/bin/slim.mjs --help
+```
+
+SDK de Python:
+
+```bash
+pip install -e slim-python
 ```
 
 ## Uso Rapido
@@ -320,34 +328,34 @@ python examples/<archivo>.py
 
 ### Tecnico / Dev
 
-| Archivo | Descripcion | Ahorro estimado |
-|---------|-------------|:---:|
-| `server-monitoring.ts` | 8 servidores en produccion → deteccion de anomalias, correlacion con deploys, plan de accion | ~58% |
-| `code-review.ts` | Diff de PR + reglas del equipo → review automatico con veredicto APROBADO / CAMBIOS / RECHAZADO | ~52% |
+| Archivo | Descripcion |
+|---------|-------------|
+| `server-monitoring.ts` | 8 servidores en produccion → deteccion de anomalias, correlacion con deploys, plan de accion |
+| `code-review.ts` | Diff de PR + reglas del equipo → review automatico con veredicto APROBADO / CAMBIOS / RECHAZADO |
 
 ### Profesionales
 
-| Archivo | Descripcion | Ahorro estimado |
-|---------|-------------|:---:|
-| `hr-screening.py` | 5 CVs + requisitos del puesto → ranking con puntaje y justificacion por candidato | ~61% |
-| `medical-assistant.py` | Historia clinica completa → alertas de interaccion medicamentosa y chequeos preventivos | ~54% |
-| `legal-assistant.ts` | 5 expedientes + plazos procesales → agenda legal con alertas de vencimiento y cruce con feriados | ~57% |
+| Archivo | Descripcion |
+|---------|-------------|
+| `hr-screening.py` | 5 CVs + requisitos del puesto → ranking con puntaje y justificacion por candidato |
+| `medical-assistant.py` | Historia clinica completa → alertas de interaccion medicamentosa y chequeos preventivos |
+| `legal-assistant.ts` | 5 expedientes + plazos procesales → agenda legal con alertas de vencimiento y cruce con feriados |
 
 ### Atencion al cliente y operaciones
 
-| Archivo | Descripcion | Ahorro estimado |
-|---------|-------------|:---:|
-| `secretary-assistant.ts` | Agenda del dia + tareas + perfil del jefe → briefing ejecutivo de inicio de jornada | ~55% |
-| `telecom-support.py` | Perfil del cliente + consumo + historial de tickets → asistente en tiempo real para agente de call center | ~56% |
-| `logistics-fleet.ts` | 7 repartidores + 7 pedidos en tiempo real → dispatch inteligente con reasignaciones y alertas de SLA | ~59% |
+| Archivo | Descripcion |
+|---------|-------------|
+| `secretary-assistant.ts` | Agenda del dia + tareas + perfil del jefe → briefing ejecutivo de inicio de jornada |
+| `telecom-support.py` | Perfil del cliente + consumo + historial de tickets → asistente en tiempo real para agente de call center |
+| `logistics-fleet.ts` | 7 repartidores + 7 pedidos en tiempo real → dispatch inteligente con reasignaciones y alertas de SLA |
 
 ### Otros
 
-| Archivo | Descripcion | Ahorro estimado |
-|---------|-------------|:---:|
-| `real-estate.ts` | 5 propiedades + perfil del comprador → match con puntaje y justificacion para cada opcion | ~58% |
-| `school-report.py` | Notas + asistencia + observaciones docentes → reporte trimestral personalizado para padres | ~59% |
-| `ecommerce-recommendations.py` | Historial de compras + catalogo de 10 productos → recomendaciones personalizadas con razon de cada una | ~60% |
+| Archivo | Descripcion |
+|---------|-------------|
+| `real-estate.ts` | 5 propiedades + perfil del comprador → match con puntaje y justificacion para cada opcion |
+| `school-report.py` | Notas + asistencia + observaciones docentes → reporte trimestral personalizado para padres |
+| `ecommerce-recommendations.py` | Historial de compras + catalogo de 10 productos → recomendaciones personalizadas con razon de cada una |
 
 ### Basicos
 
@@ -361,28 +369,28 @@ python examples/<archivo>.py
 
 ## Benchmarks
 
-SLIM incluye un suite de benchmarks con datasets reales:
+SLIM incluye un suite de benchmarks con datasets de ejemplo:
 
 ```bash
 cd benchmarks
 pnpm benchmark:tokens
 ```
 
-Resultados tipicos:
+Resultados de `pnpm benchmark:tokens` (tokens estimados a partir de la longitud del texto, no de un tokenizer real):
 
 | Dataset | JSON (pretty) | JSON (compact) | YAML | SLIM | Ahorro vs JSON |
 |---------|:---:|:---:|:---:|:---:|:---:|
-| retail/products | 215 tok | 155 tok | 145 tok | **95 tok** | **56%** |
-| retail/sales | 275 tok | 195 tok | 180 tok | **123 tok** | **55%** |
-| retail/inventory | 230 tok | 163 tok | 150 tok | **100 tok** | **57%** |
-| generic/ecommerce | 288 tok | 205 tok | 190 tok | **130 tok** | **55%** |
-| generic/server-logs | 245 tok | 175 tok | 163 tok | **108 tok** | **56%** |
+| retail/products | 357 tok | 228 tok | 248 tok | **132 tok** | **63%** |
+| retail/sales | 294 tok | 184 tok | 195 tok | **129 tok** | **56%** |
+| retail/inventory | 352 tok | 232 tok | 249 tok | **128 tok** | **64%** |
+| generic/ecommerce | 440 tok | 285 tok | 306 tok | **177 tok** | **60%** |
+| generic/server-logs | 323 tok | 216 tok | 227 tok | **153 tok** | **53%** |
 
 ### Dashboard
 
 El dashboard (`dashboard/index.html`) es una pagina interactiva con Chart.js que permite visualizar los resultados de los benchmarks de un vistazo. Incluye:
 
-- **Summary cards** -- Metricas clave: cantidad de datasets, ahorro promedio vs JSON pretty (55%), ahorro vs JSON compact (35%), y formatos comparados.
+- **Summary cards** -- Metricas clave: cantidad de datasets, ahorro promedio vs JSON pretty (59%), ahorro vs JSON compact (37%), y formatos comparados.
 - **Graficos de barras por dataset** -- Cada dataset tiene su propio chart comparando tokens estimados entre JSON (pretty), JSON (compact), YAML, SLIM y SLIM (folded). Las barras SLIM se destacan en azul.
 - **Tabla detallada** -- Todos los resultados con caracteres, tokens estimados, lineas y porcentaje de ahorro vs JSON pretty.
 
@@ -403,11 +411,11 @@ SLIM incluye un SDK Python (`slim-format`) pensado para MCP servers y cualquier 
 ### Instalacion
 
 ```bash
-cd slim-python
-pip install .
+git clone https://github.com/alvarezleonardo/SLIM.git
+pip install -e SLIM/slim-python
 
-# O en modo desarrollo
-pip install ".[dev]"
+# Con dependencias de desarrollo
+pip install -e "SLIM/slim-python[dev]"
 ```
 
 ### Uso basico
@@ -502,7 +510,7 @@ encode({"a": {"b": 1}}, indent=4)
 
 ```bash
 cd slim-python
-pip install ".[dev]"
+pip install -e ".[dev]"
 pytest tests/ -v     # 82 tests
 ```
 
@@ -537,11 +545,11 @@ cd SLIM
 # TypeScript
 pnpm install
 pnpm run build
-pnpm run test        # 175 tests
+pnpm run test        # 187 tests (core 175, gemini 11, cli 1)
 
 # Python
 cd slim-python
-pip install ".[dev]"
+pip install -e ".[dev]"
 pytest tests/ -v     # 82 tests
 ```
 

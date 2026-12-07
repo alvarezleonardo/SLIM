@@ -1,4 +1,4 @@
-"""SLIM — Knowledge-Optimized Data Architecture.
+"""SLIM — compact data format for LLMs.
 
 Token-efficient data format for LLM communication.
 """
