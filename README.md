@@ -44,8 +44,8 @@ cd SLIM
 pnpm install
 pnpm build
 
-# CLI (opcional): enlaza el comando `slim`
-cd packages/cli && pnpm link --global
+# CLI (opcional), una vez compilado:
+node packages/cli/bin/slim.mjs --help
 ```
 
 SDK de Python:
