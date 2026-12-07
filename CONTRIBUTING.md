@@ -31,7 +31,7 @@ cd slim-python && pip install ".[dev]" && cd ..
 Always run tests before submitting a PR.
 
 ```bash
-# TypeScript tests (175 tests)
+# TypeScript tests (187 tests)
 pnpm run test
 
 # Python tests (82 tests)
