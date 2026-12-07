@@ -1,7 +1,7 @@
 # Contributing to SLIM
 
 Thank you for your interest in contributing!  
-SLIM is an open source project by [Leonardo Alvarez](https://github.com/leoalvarezm), licensed under MIT.
+SLIM is an open source project by [Leonardo Alvarez](https://github.com/alvarezleonardo/SLIM), licensed under MIT.
 
 ---
 

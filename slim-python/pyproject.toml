@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "slim-format"
 version = "2.0.0"
-description = "Knowledge-Optimized Data Architecture — Python SDK for token-efficient LLM communication"
+description = "SLIM — Python SDK for token-efficient LLM communication"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"

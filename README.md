@@ -1,7 +1,5 @@
 # SLIM
 
-**Knowledge-Optimized Data Architecture**
-
 Formato de datos y toolkit completo para comunicacion eficiente con LLMs. Codifica, plantilla, parsea y valida datos estructurados usando **50%+ menos tokens** que JSON.
 
 ---

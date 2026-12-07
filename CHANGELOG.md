@@ -56,4 +56,4 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ## Author
 
-Leonardo Alvarez — [github.com/leoalvarezm](https://github.com/leoalvarezm)
+Leonardo Alvarez — [github.com/alvarezleonardo/SLIM](https://github.com/alvarezleonardo/SLIM)

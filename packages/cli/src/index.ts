@@ -8,7 +8,7 @@ export const mainCommand = defineCommand({
   meta: {
     name: 'slim',
     version: '0.1.0',
-    description: 'SLIM — Knowledge-Optimized Data Architecture CLI',
+    description: 'SLIM — CLI',
   },
   args: {
     input: {
